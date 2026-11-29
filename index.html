@@ -555,7 +555,7 @@ if(t)t.innerHTML=half+half})();
 
 <script>
 // Заявка: пока нет токена — текст копируется и открывается чат; впиши TG_CONFIG — полетит в личку.
-const TG_CONFIG = { botToken: "9245189593:AAEE5u027j9sc5FJt-F_Vgwyex-4_mGWUzM", adminChat: "1362985694" };
+const TG_CONFIG = { botToken: "", adminChat: "" }; // секреты нельзя выкладывать на публичный хостинг: заявка копируется и отправляется в чат
 document.getElementById("leadForm").addEventListener("submit", async function(e){
   e.preventDefault();
   var name=document.getElementById("fName").value.trim(), c=document.getElementById("fContact").value.trim(), m=document.getElementById("fMsg").value.trim();
