@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>try{var __t=localStorage.getItem("theme");if(!__t)__t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",__t)}catch(e){}</script>
+<title>Автопилот — автоматизация для малого и среднего бизнеса</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="Telegram-магазины, заявки в CRM и боты-автоматы за дни, не месяцы. Демо до договора, фиксированный прайс, поддержка по подписке.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap">
+<style>
+/* Айдентика: небесно-голубая, минималистичная, стекло на воздушном фоне.
+   Принцип FitHub (пилюли, радиусы) сохранён, палитра и типографика — свои. */
+:root{
+  color-scheme:light;
+  --bg:#ecf4fb;
+  --ink:#152836;
+  --muted:#5d7589;
+  --panel:rgba(255,255,255,.58);
+  --panel-2:rgba(255,255,255,.4);
+  --card:rgba(255,255,255,.72);
+  --card-solid:#fff;
+  --line:rgba(46,116,160,.16);
+  --accent:#a9d5f2;
+  --accent-ink:#1f7db5;
+  --accent-strong:#3296dc;
+  --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='3.2' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --noise-l:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='3.2' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain:var(--noise);
+  --hero-a:#b9e2f8;--hero-b:#5ea8d8;--hero-c:#2f6f9d;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0c141c;--ink:#eef5fb;--muted:#a6bccd;
+    --panel:rgba(255,255,255,.08);--panel-2:rgba(255,255,255,.06);--card:rgba(255,255,255,.07);
+    --card-solid:#16232f;--line:rgba(160,210,240,.20);
+    --accent:#7cc4f0;--accent-ink:#9bd7fa;--accent-strong:#3aa3e6;
+    --grain:var(--noise-l);
+    --hero-a:#0f2f44;--hero-b:#123a52;--hero-c:#0c2537;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0c141c;--ink:#eef5fb;--muted:#a6bccd;
+  --panel:rgba(255,255,255,.08);--panel-2:rgba(255,255,255,.06);--card:rgba(255,255,255,.07);
+  --card-solid:#16232f;--line:rgba(160,210,240,.20);
+  --accent:#7cc4f0;--accent-ink:#9bd7fa;--accent-strong:#3aa3e6;
+  --grain:var(--noise-l);
+  --hero-a:#0f2f44;--hero-b:#123a52;--hero-c:#0c2537;
+}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  font-size:16px;font-weight:500;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0;z-index:-1;
+  background:
+    radial-gradient(640px 420px at 6% -4%, rgba(122,190,240,.34), transparent 62%),
+    radial-gradient(720px 520px at 94% 10%, rgba(168,222,250,.30), transparent 64%),
+    radial-gradient(900px 640px at 50% 108%, rgba(196,228,250,.32), transparent 72%),
+    var(--bg)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body::before{
+  background:
+    radial-gradient(640px 420px at 6% -4%, rgba(47,120,170,.22), transparent 62%),
+    radial-gradient(720px 520px at 94% 10%, rgba(80,150,200,.16), transparent 64%),
+    radial-gradient(900px 640px at 50% 108%, rgba(40,100,150,.14), transparent 72%),
+    var(--bg)}}
+:root[data-theme="dark"] body::before{
+  background:
+    radial-gradient(640px 420px at 6% -4%, rgba(47,120,170,.22), transparent 62%),
+    radial-gradient(720px 520px at 94% 10%, rgba(80,150,200,.16), transparent 64%),
+    radial-gradient(900px 640px at 50% 108%, rgba(40,100,150,.14), transparent 72%),
+    var(--bg)}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+a{color:inherit}
+h1,h2,h3,h4{font-weight:800;text-wrap:balance}
+
+/* header pill */
+header{position:sticky;top:0;z-index:20;padding-top:8px}
+.bar{height:72px;border-radius:100px;display:flex;align-items:center;justify-content:space-between;padding:0 20px 0 36px;
+  backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);
+  background:var(--grain),var(--panel);border:1px solid var(--line)}
+.logo{font-size:27px;font-weight:800;text-decoration:none;letter-spacing:-.01em}
+.logo span{color:var(--accent-strong)}
+nav{display:flex;gap:12px}
+nav a{color:var(--ink);text-decoration:none;font-size:12.5px;font-weight:700;border-radius:100px;padding:8px 11px;transition:background .2s;white-space:nowrap}
+nav a:hover{background:var(--panel-2)}
+.buy{background:var(--accent-strong);color:#fff;border:0;border-radius:100px;padding:12px 20px;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer;transition:transform .15s;text-decoration:none;display:inline-block;white-space:nowrap}
+.buy:hover{transform:scale(1.04)}
+.theme{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--panel-2);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.theme svg{display:none}
+:root[data-theme="dark"] .theme .sun,:root:not([data-theme="light"]) .theme .sun{display:block}
+:root[data-theme="light"] .theme .moon{display:block}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .theme .moon{display:block}}
+.bar-r{display:flex;gap:10px;align-items:center}
+.burger{display:none;background:none;border:0;font:inherit;font-size:24px;color:inherit;cursor:pointer}
+
+/* hero */
+.hero{margin-top:10px;border-radius:64px;overflow:hidden;color:#fff;min-height:380px;position:relative;
+  display:flex;flex-direction:column;justify-content:center;padding:56px 80px 74px;
+  background:linear-gradient(120deg,var(--hero-a),var(--hero-b) 55%,var(--hero-c))}
+/* мелкая крошка: бегущая строка внизу героя (как в прототипе) */
+.ticker{position:absolute;left:0;right:0;bottom:19px;overflow:hidden;white-space:nowrap;opacity:.55;font-size:11.5px;font-weight:600;letter-spacing:.04em;z-index:1}
+.ticker div{display:inline-block;animation:run 40s linear infinite}
+@keyframes run{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.ticker div{animation:none}}
+.hero h1{margin:0 0 14px;font-size:34px;font-weight:800;max-width:660px;line-height:1.2}
+.hero p.lede{margin:0;font-size:17px;font-weight:500;max-width:560px;opacity:.95;color:#fff;line-height:1.6}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.badges span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);border-radius:100px;padding:9px 17px;font-size:13px;font-weight:600;backdrop-filter:blur(6px)}
+.hero .cta{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap}
+.wbtn{border:0;border-radius:100px;background:#fff;color:var(--hero-c);font:inherit;font-weight:700;font-size:15px;height:52px;padding:0 30px;cursor:pointer;transition:transform .15s;text-decoration:none;display:inline-flex;align-items:center}
+.wbtn:hover{transform:scale(1.03)}
+.linkbtn{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);height:52px;padding:0 28px;border-radius:100px;font:inherit;font-weight:600;font-size:15px;display:inline-flex;align-items:center;text-decoration:none;transition:transform .15s}
+.linkbtn:hover{transform:scale(1.03)}
+
+/* sections */
+.sec{margin-top:40px;border-radius:56px;padding:46px 48px 50px}
+/* мягкое появление секций (добавляется скриптом) */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+.sec h2{margin:0 0 10px;font-size:32px;font-weight:800;line-height:1.2}
+.lead{margin:0 0 30px;font-size:16px;font-weight:500;line-height:1.65;max-width:640px;color:var(--muted)}
+.plain{background:var(--grain),var(--panel);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid var(--line)}
+.soft{background:linear-gradient(120deg,var(--hero-a),var(--hero-b) 70%,var(--hero-c));color:#fff}
+.soft .lead{color:rgba(255,255,255,.88)}
+.soft .advc{background:rgba(255,255,255,.92);color:var(--ink)}
+.soft .advc p{color:var(--muted)}
+
+/* advantages: цикличное «колесо» — три позиции, как в прототипе */
+.wheel{position:relative;height:330px;overflow:hidden;margin-top:4px}
+.w-track{position:relative;height:100%}
+.advc{position:absolute;left:50%;top:50%;width:min(340px,80vw);border-radius:26px;background:rgba(255,255,255,.94);color:var(--ink);border:1px solid var(--line);padding:24px 22px;min-width:0;transition:transform .65s cubic-bezier(.22,.85,.25,1),opacity .5s ease;will-change:transform}
+.advc .num{width:40px;height:40px;border-radius:50%;background:var(--accent-strong);color:#fff;display:grid;place-items:center;font-size:12.5px;font-weight:700;margin-bottom:14px;font-variant-numeric:tabular-nums}
+.advc h3{margin:0 0 7px;font-size:15.5px}
+.advc p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.55;font-weight:500}
+.w-arrow{position:absolute;top:50%;margin-top:-47px;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.8);backdrop-filter:blur(10px);color:var(--ink);font-size:20px;cursor:pointer;z-index:6;display:grid;place-items:center;transition:transform .15s}
+.w-arrow:hover{transform:scale(1.08)}
+.w-arrow.l{left:12px}.w-arrow.r{right:12px}
+.w-dots{display:flex;justify-content:center;gap:7px;margin-top:16px}
+.w-dots button{width:10px;min-height:10px;height:10px;border-radius:100px;border:0;background:rgba(255,255,255,.55);cursor:pointer;transition:width .3s,background .3s;padding:0}
+.w-dots button.on{width:28px;background:#fff}
+
+/* segment cards (для кого) — простые информационные окна */
+.seggrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.seg{background:var(--card);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:24px;padding:20px 22px;min-width:0;position:relative}
+.seg::before{content:"";position:absolute;top:0;left:22px;right:22px;height:3px;border-radius:0 0 3px 3px;background:var(--tc,var(--accent-strong))}
+.seg .who{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;margin-bottom:8px}
+.seg .who::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--tc,var(--accent-strong));flex:none}
+.seg p{margin:0;font-size:13.5px;line-height:1.6;color:var(--muted);font-weight:500}
+.seg .pbtn{margin-top:14px;border:1px solid var(--line);border-radius:100px;height:40px;background:var(--panel-2);color:var(--ink);font:inherit;font-weight:700;font-size:13px;cursor:pointer;transition:transform .15s,background .2s;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.seg .pbtn:hover{transform:scale(1.02);background:var(--accent)}
+
+/* chip выбранной услуги рядом с формой */
+.svcchip{display:inline-flex;align-items:center;gap:10px;border-radius:100px;padding:9px 10px 9px 18px;margin-top:16px;
+  background:var(--accent);color:var(--ink);font-size:13.5px;font-weight:700}
+.svcchip button{border:0;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.6);color:var(--ink);font-size:13px;cursor:pointer;display:grid;place-items:center;line-height:1}
+
+/* pains -> solutions */
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pair{border-radius:26px;overflow:hidden;display:grid;grid-template-columns:1fr 52px 1fr;align-items:stretch;background:var(--card-solid);border:1px solid var(--line);min-width:0}
+.pain{padding:18px 14px 18px 22px}
+.sol{padding:18px 22px 18px 16px;background:linear-gradient(120deg,rgba(169,213,242,.35),rgba(169,213,242,.12))}
+.pain h4,.sol h4{margin:0 0 6px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;display:flex;align-items:center;gap:7px}
+.pain h4::before,.sol h4::before{content:"";width:8px;height:8px;border-radius:50%;flex:none}
+.pain h4::before{background:var(--muted);opacity:.5}
+.sol h4::before{background:var(--accent-strong)}
+.pain h4{color:var(--muted)}
+.sol h4{color:var(--accent-ink)}
+/* мелкие точки-маркеры как в прототипе: для строк списков */
+.dot{width:8px;height:8px;border-radius:50%;background:var(--tc,var(--accent-strong));opacity:.9;margin-top:7px;flex:none}
+.dot.c1{background:#6fb3e2}.dot.c2{background:#5cc6b8}.dot.c3{background:#7bc86f}.dot.c4{background:#a08bd6}.dot.c5{background:#d6a95c}.dot.c6{background:#e2899c}
+.pain p,.sol p{margin:0;font-size:13.5px;line-height:1.55;font-weight:500}
+.sol b{font-weight:800}
+.arrowcell{display:grid;place-items:center;font-size:18px;color:var(--accent-ink);border-left:1px dashed var(--line);border-right:1px solid var(--line)}
+
+/* services */
+.svcgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.svc{background:var(--card);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:26px;padding:24px 24px 20px;display:flex;flex-direction:column;min-width:0;position:relative}
+.svc::before{content:"";position:absolute;top:0;left:24px;right:24px;height:3px;border-radius:0 0 3px 3px;background:var(--tc,var(--accent-strong))}
+.svc h3{margin:4px 0 8px;font-size:19px}
+.svc .sub{margin:0 0 14px;font-size:13.5px;line-height:1.55;color:var(--muted);font-weight:500}
+.svc ul{list-style:none;margin:0 0 auto;padding:0}
+.svc li{display:flex;align-items:flex-start;gap:11px;font-size:13.5px;line-height:1.5;margin:9px 0;font-weight:500}
+.ic{width:22px;height:22px;border-radius:50%;background:var(--noise),linear-gradient(90deg,rgba(255,255,255,.28),rgba(70,70,70,.22)),var(--tc,var(--accent-strong));color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;flex:none;margin-top:2px}
+.svc .foot{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.svc .price{font-size:15px;font-weight:800;color:var(--accent-ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.svc .time{font-size:12.5px;color:var(--muted);white-space:nowrap;font-weight:500}
+.svc .pbtn{margin-top:16px;border:1px solid var(--line);border-radius:100px;height:44px;width:100%;background:var(--panel-2);color:var(--ink);font:inherit;font-weight:700;font-size:14px;cursor:pointer;transition:transform .15s,background .2s;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.svc .pbtn:hover{transform:scale(1.02);background:var(--accent)}
+.t1{--tc:#6fb3e2}.t2{--tc:#5cc6b8}.t3{--tc:#7bc86f}.t4{--tc:#a08bd6}.t5{--tc:#d6a95c}.t6{--tc:#e2899c}
+
+/* support packages */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.plan{background:var(--card);backdrop-filter:blur(14px);border:1px solid var(--line);border-left:3px solid var(--tc);border-radius:26px;padding:24px 24px 22px;display:flex;flex-direction:column}
+.plan h3{margin:0;font-size:22px}
+.plan .p{margin:5px 0 16px;font-size:14.5px;font-weight:800;color:var(--accent-ink)}
+.plan ul{list-style:none;margin:0 0 auto;padding:0}
+.plan li{display:flex;align-items:flex-start;gap:10px;font-size:13.5px;margin:8px 0;line-height:1.5;font-weight:500}
+
+/* roadmap */
+.stack{display:grid;gap:9px}
+.row{display:grid;grid-template-columns:64px 1fr auto;gap:16px;align-items:center;border-radius:20px;background:var(--card-solid);border:1px solid var(--line);padding:13px 20px;min-width:0}
+.row .code{font-size:12px;font-weight:800;color:var(--accent-ink);font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:8px}
+.row .code::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--tc,var(--accent-strong));flex:none}
+.row .name b{display:block;font-size:14.5px;font-weight:700}
+.row .name span{font-size:12.5px;color:var(--muted);font-weight:500}
+.st{border-radius:100px;padding:8px 16px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.st.done{background:var(--accent-strong);color:#fff}
+.st.wip{background:var(--panel-2);border:1px solid var(--line);color:var(--ink)}
+.st.plan{background:transparent;border:1.5px dashed var(--line);color:var(--muted)}
+
+/* faq */
+.qi{margin-bottom:10px}
+.q{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;border:1px solid var(--line);border-radius:100px;background:var(--card);backdrop-filter:blur(14px);color:var(--ink);font:inherit;font-size:14.5px;font-weight:700;text-align:left;min-height:60px;padding:10px 16px 10px 24px;cursor:pointer}
+.q i{font-style:normal;font-size:22px;line-height:1;flex:none;transition:transform .3s;display:grid;place-items:center;width:36px;height:36px;border-radius:50%}
+.qi.open .q i{transform:rotate(45deg);background:var(--accent);color:var(--ink)}
+.a{max-height:0;overflow:hidden;transition:max-height .4s ease;border-radius:20px;background:var(--card-solid);border:1px solid transparent;margin-top:0;font-size:14.5px}
+.qi.open .a{margin-top:8px;border-color:var(--line)}
+.a p{margin:0;padding:20px 24px;font-weight:500;line-height:1.6}
+
+/* ask form */
+.askrow{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.askrow input,.askrow textarea{flex:1 1 220px;border:1px solid var(--line);border-radius:20px;background:var(--card-solid);color:var(--ink);font:inherit;font-size:14px;font-weight:500;padding:13px 20px;outline:2px solid transparent;resize:vertical}
+.askrow input:focus,.askrow textarea:focus{outline-color:var(--accent-strong)}
+.pinkbtn{border:0;border-radius:100px;background:var(--accent-strong);color:#fff;font:inherit;font-weight:700;font-size:14.5px;min-height:50px;padding:0 30px;cursor:pointer;transition:transform .15s}
+.pinkbtn:hover{transform:scale(1.04)}
+.thx{margin:14px 0 0;font-size:13.5px;color:var(--muted)}
+
+/* footer — селектор привязан к <footer>, чтобы не задевать .foot в карточках услуг */
+footer.foot{margin-top:40px;border-radius:56px;color:#fff;padding:44px 48px 24px;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:32px;
+  background:linear-gradient(120deg,var(--hero-c),var(--hero-b))}
+.fbrand{grid-column:auto}
+.fbrand p{margin:12px 0 18px;font-size:13.5px;line-height:1.6;max-width:340px;opacity:.88;font-weight:500}
+.soc{display:flex;gap:10px;flex-wrap:wrap}
+.soc a{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:100px;padding:10px 18px;font-size:13px;font-weight:600;text-decoration:none}
+.fcol{display:flex;flex-direction:column;gap:10px;font-size:13.5px;font-weight:500}
+.fcol h4{margin:0 0 4px;font-size:13px;font-weight:800;color:rgba(255,255,255,.7);text-transform:uppercase;letter-spacing:.06em}
+.fcol a{color:#fff;text-decoration:none;opacity:.9}
+.fcol a:hover{opacity:1}
+.fbot{grid-column:1/-1;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.2);padding-top:18px;font-size:12.5px;opacity:.75;font-weight:500}
+
+@media (max-width:1240px){.bar .buy{display:none}}
+@media (max-width:900px){
+  nav{display:none;position:absolute;top:78px;left:2%;right:2%;flex-direction:column;gap:10px;padding:18px;border-radius:26px;background:var(--panel);backdrop-filter:blur(18px);border:1px solid var(--line)}
+  nav.open{display:flex}.burger{display:block}.bar .buy{display:none}
+  .bar{padding:0 16px 0 24px;height:66px}
+  .hero{border-radius:36px;padding:32px 26px 64px;min-height:0}.hero h1{font-size:23px}.hero p.lede{font-size:14.5px}
+  .adv{grid-template-columns:1fr 1fr}
+  .pairs{grid-template-columns:1fr}
+  .pairs .pair{grid-template-columns:1fr}
+  .arrowcell{border:0;height:22px;font-size:15px}
+  .svcgrid{grid-template-columns:1fr}
+  .plans{grid-template-columns:1fr;gap:12px}
+  .row{grid-template-columns:54px 1fr auto;padding:12px 14px;gap:10px}
+  .row .name span{display:none}
+  .sec{border-radius:36px;padding:26px 18px 30px}.sec h2{font-size:21px}
+  .q{font-size:13.5px;min-height:54px;padding:8px 12px 8px 18px}.a p{padding:18px 20px}
+  .foot{grid-template-columns:1fr;border-radius:36px;padding:28px 22px 18px;gap:22px}
+}
+</style>
+</head>
+<body>
+
+<!-- ШАПКА -->
+<header><div class="wrap"><div class="bar">
+  <a class="logo" href="#top">автопилот<span>.</span></a>
+  <nav id="nav">
+    <a href="#adv">Преимущества</a><a href="#solutions">Решения</a><a href="#segments">Клиенты</a><a href="#services">Услуги</a><a href="#support">Поддержка</a><a href="#roadmap">В работе</a><a href="#faq">Вопросы</a>
+  </nav>
+  <div class="bar-r">
+    <button class="theme" id="themeBtn" aria-label="Переключить тему" type="button">
+      <svg class="moon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3L17 7M7 17l-1.7 1.7"/></svg>
+    </button>
+    <a class="buy" href="#ask">Обсудить проект</a>
+    <button class="burger" id="burger" aria-label="Меню" type="button">☰</button>
+  </div>
+</div></div></header>
+
+<script>document.getElementById("themeBtn").addEventListener("click",function(){var h=document.documentElement,t=h.getAttribute("data-theme")==="dark"?"light":"dark";h.setAttribute("data-theme",t);try{localStorage.setItem("theme",t)}catch(e){}});
+document.getElementById("burger").addEventListener("click",function(){document.getElementById("nav").classList.toggle("open")});
+document.querySelectorAll('#nav a').forEach(function(a){a.addEventListener("click",function(){document.getElementById("nav").classList.remove("open")})});
+// мелкая крошка заполняется после отрисовки героя — см. скрипт в конце страницы</script>
+
+<!-- ГЕРОЙ -->
+<div class="wrap"><div class="hero" id="top">
+  <h1>Заявки доходят до CRM сами. Магазин открывается за дни.</h1>
+  <p class="lede">Ставим малому и среднему бизнесу системы, которые работают без тебя: Telegram-магазины, конвейеры заявок, боты-автоматы. Демо — до договора, цены — фиксированные.</p>
+  <div class="badges">
+    <span>Запуск 1–4 дня</span><span>Живое демо до оплаты</span><span>Договор и счёт</span><span>Поддержка за 4 раб. часа</span>
+  </div>
+  <div class="cta">
+    <a class="wbtn" href="#ask">Обсудить проект</a>
+    <a class="linkbtn" href="https://t.me/ChupRecordsBot" target="_blank" rel="noopener">Открыть живой магазин</a>
+  </div>
+  <div class="ticker" aria-hidden="true"><div id="tickerText"></div></div>
+</div></div>
+
+<!-- ПРЕИМУЩЕСТВА -->
+<div class="wrap"><section class="sec soft" id="adv">
+  <h2>Почему выбирают нас</h2>
+  <p class="lead">Мы не обещаем «цифровизацию». Мы показываем работающую систему и передаём её под ключ.</p>
+  <div class="wheel" id="advWheel">
+    <button class="w-arrow l" type="button" aria-label="Предыдущее преимущество">‹</button>
+    <div class="w-track" id="wTrack">
+      <div class="advc on"><div class="num">01</div><h3>Демо до договора</h3><p>Ссылка на живой магазин с твоими товарами — раньше любых счётов и предоплат.</p></div>
+      <div class="advc"><div class="num">02</div><h3>Фиксированный прайс</h3><p>Цена известна до старта. Без «консультаций по часовой» и сюрпризов в конце.</p></div>
+      <div class="advc"><div class="num">03</div><h3>Запуск за дни</h3><p>Готовый код ставится на твой аккаунт за 1–4 дня, а не строится с нуля месяц.</p></div>
+      <div class="advc"><div class="num">04</div><h3>Живой кейс</h3><p>Наш собственный магазин работает на этих же инструментах: заказ → сделка в CRM.</p></div>
+    </div>
+    <button class="w-arrow r" type="button" aria-label="Следующее преимущество">›</button>
+  </div>
+  <div class="w-dots" id="wDots"></div>
+</section></div>
+
+<!-- БОЛИ → РЕШЕНИЯ -->
+<div class="wrap"><section class="sec plain" id="solutions">
+  <h2>От боли — к решению</h2>
+  <p class="lead">Каждая рутинная проблема превращается в автоматизированный процесс. Вот как это выглядит парами.</p>
+  <div class="pairs">
+    <div class="pair">
+      <div class="pain"><h4>Боль</h4><p>Заказы теряются в переписке, покупатель уходит к тому, кто ответил за 5 минут.</p></div>
+      <div class="arrowcell" aria-hidden="true">→</div>
+      <div class="sol"><h4>Решение</h4><p><b>Telegram-магазин</b> — ответ мгновенный, заказ и пункт выдачи определяются автоматически.</p></div>
+    </div>
+    <div class="pair">
+      <div class="pain"><h4>Боль</h4><p>Заявки из чатов, Авито и форм обрабатываются вручную и опаздывают.</p></div>
+      <div class="arrowcell" aria-hidden="true">→</div>
+      <div class="sol"><h4>Решение</h4><p><b>CRM-конвейер</b> — всё попадает сделками в amoCRM, с контактами и заметками.</p></div>
+    </div>
+    <div class="pair">
+      <div class="pain"><h4>Боль</h4><p>Прайсы, каталоги и объявления копируются руками, вечера съедает рутина.</p></div>
+      <div class="arrowcell" aria-hidden="true">→</div>
+      <div class="sol"><h4>Решение</h4><p><b>Скрипты рутины</b> — массовые операции запускаются одной командой.</p></div>
+    </div>
+    <div class="pair">
+      <div class="pain"><h4>Боль</h4><p>Записи к мастеру ведутся в тетради, клиенты теряются и не приходят.</p></div>
+      <div class="arrowcell" aria-hidden="true">→</div>
+      <div class="sol"><h4>Решение</h4><p><b>Бот-автоматизатор</b> — запись, напоминания и бронирование работают сами.</p></div>
+    </div>
+  </div>
+</section></div>
+
+<!-- ДЛЯ КОГО -->
+<div class="wrap"><section class="sec plain" id="segments">
+  <h2>Что мы делаем для разных клиентов</h2>
+  <p class="lead">Три типа заказчиков — три собранных набора. Внутри каждого ты получаешь не «услугу вообще», а готовую систему под твой масштаб.</p>
+  <div class="seggrid">
+    <div class="seg t1">
+      <div class="who">Продавцам</div>
+      <p>Поднимаем витрину в Telegram: покупатель листает твои товары и заказывает без переписки, а доставка до его пункта выдачи считается сама. Каждый заказ сразу становится сделкой в CRM — ты видишь, кто купил, за секунду.</p>
+      <a class="pbtn" data-svc="Магазин для продавца" href="#ask">Заказать для продавца</a>
+    </div>
+    <div class="seg t3">
+      <div class="who">Малому бизнесу</div>
+      <p>Мастер, салон, кафе, локальный магазин — бот берёт на себя запись, напоминания и ответы на типовые вопросы, а заявки из любых чатов собирает в одну CRM. Вечера возвращаются тебе.</p>
+      <a class="pbtn" data-svc="Автоматизация малому бизнесу" href="#ask">Заказать малому бизнесу</a>
+    </div>
+    <div class="seg t6">
+      <div class="who">Среднему бизнесу</div>
+      <p>Команда 10–50 человек: все каналы заявок — Telegram, Авито, сайт, форма — сходятся в одну CRM, отчёты строятся сами, ИИ-ассистент отвечает на первичные входящие. Менеджеры перестают заниматься копипейстом.</p>
+      <a class="pbtn" data-svc="Контур для среднего бизнеса" href="#ask">Обсудить контур</a>
+    </div>
+  </div>
+</section></div>
+
+<!-- УСЛУГИ -->
+<div class="wrap"><section class="sec plain" id="services">
+  <h2>Услуги</h2>
+  <p class="lead">Фиксированная цена, понятный срок. Каждый сервис объяснён в одну строку — что получишь в итоге.</p>
+  <div class="svcgrid">
+    <div class="svc t1"><div><h3>Telegram-магазин</h3><p class="sub">Магазин прямо в Telegram: покупатель листает товары, выбирает пункт выдачи рядом с домом и заказывает за пару касаний.</p></div>
+      <ul><li><span class="ic">✓</span>Живой каталог с фото, ценами и описаниями</li><li><span class="ic">✓</span>Расчёт доставки Почтой и СДЭК прямо в заказе</li><li><span class="ic">✓</span>Заказы приходят тебе в Telegram и в CRM</li></ul>
+      <div class="foot"><span class="price">от 20 000 ₽</span><span class="time">2–4 дня</span></div>
+      <a class="pbtn" data-svc="Telegram-магазин" href="#ask">Заказать</a></div>
+    <div class="svc t2"><div><h3>CRM-конвейер</h3><p class="sub">Заявки из Telegram, Авито и сайта сами становятся сделками в amoCRM — менеджеру даже переносить ничего не нужно.</p></div>
+      <ul><li><span class="ic">✓</span>Контакт с @username и телефоном создаётся сам</li><li><span class="ic">✓</span>В сделку падают детали: товар, ПВЗ, сумма</li><li><span class="ic">✓</span>Менеджер видит заявку через секунду после оплаты</li></ul>
+      <div class="foot"><span class="price">от 15 000 ₽</span><span class="time">1–3 дня</span></div>
+      <a class="pbtn" data-svc="CRM-конвейер" href="#ask">Заказать</a></div>
+    <div class="svc t3"><div><h3>Бот-автоматизатор</h3><p class="sub">Берёт на себя рутинное общение: запись к мастеру, напоминания клиентам, сбор заявок — работает и ночью.</p></div>
+      <ul><li><span class="ic">✓</span>Запись к мастеру со слотами и переносом</li><li><span class="ic">✓</span>Напоминание клиенту накануне визита</li><li><span class="ic">✓</span>Уведомление тебе о каждом шаге</li></ul>
+      <div class="foot"><span class="price">от 10 000 ₽</span><span class="time">1–3 дня</span></div>
+      <a class="pbtn" data-svc="Бот-автоматизатор" href="#ask">Заказать</a></div>
+    <div class="svc t4"><div><h3>Скрипты рутины</h3><p class="sub">Одна команда вместо часов копипейста: массовые операции по каталогу, прайсам и объявлениям.</p></div>
+      <ul><li><span class="ic">✓</span>Массовое создание и обновление объявлений</li><li><span class="ic">✓</span>Выгрузка каталога и прайса из таблицы</li><li><span class="ic">✓</span>Сбор данных о конкурентах</li></ul>
+      <div class="foot"><span class="price">от 5 000 ₽</span><span class="time">1–2 дня</span></div>
+      <a class="pbtn" data-svc="Скрипты рутины" href="#ask">Заказать</a></div>
+    <div class="svc t5"><div><h3>ИИ-ассистент в CRM</h3><p class="sub">Отвечает на первое сообщение клиента и готовит сделку — сотрудник только подтверждает. Пилот бесплатный.</p></div>
+      <ul><li><span class="ic">✓</span>Мгновенный ответ на любое входящее</li><li><span class="ic">✓</span>Разбор обращения: расчёт, срочно, консультация</li><li><span class="ic">✓</span>Черновик сделки в amoCRM за секунды</li></ul>
+      <div class="foot"><span class="price">пилот 0 ₽</span><span class="time">неделя</span></div>
+      <a class="pbtn" data-svc="ИИ-ассистент в CRM" href="#ask">Подать на пилот</a></div>
+    <div class="svc t6"><div><h3>Операционный контур</h3><p class="sub">Всё вместе для среднего бизнеса: заявки с любого канала попадают в CRM, отчёты строятся сами, команда в курсе.</p></div>
+      <ul><li><span class="ic">✓</span>Все каналы заявок → одна CRM</li><li><span class="ic">✓</span>Отчёты без ручной сборки</li><li><span class="ic">✓</span>Внедрение этапами и обучение команды</li></ul>
+      <div class="foot"><span class="price">от 40 000 ₽</span><span class="time">1–3 недели</span></div>
+      <a class="pbtn" data-svc="Операционный контур" href="#ask">Обсудить</a></div>
+  </div>
+</section></div>
+
+<!-- ПАКЕТЫ ПОДДЕРЖКИ -->
+<div class="wrap"><section class="sec plain" id="support">
+  <h2>Пакеты поддержки</h2>
+  <p class="lead">Запустили — остаёмся рядом: сервер, мониторинг, правки по ценам и позициям, за фиксированную сумму в месяц.</p>
+  <div class="plans">
+    <div class="plan t1"><h3>База</h3><div class="p">2 000 ₽ / мес</div>
+      <ul><li><span class="ic">✓</span>VPS-сервер — работает 24/7</li><li><span class="ic">✓</span>Мониторинг с уведомлением тебе</li><li><span class="ic">✓</span>Мелкие правки и консультации</li><li><span class="ic">✓</span>Ответ — в течение 4 рабочих часов</li></ul>
+      <a class="pbtn" data-svc="Пакет поддержки «Магазин»" href="#ask" style="margin-top:18px">Выбрать</a></div>
+    <div class="plan t2"><h3>Магазин</h3><div class="p">3 500 ₽ / мес</div>
+      <ul><li><span class="ic">✓</span>Всё из «Базы»</li><li><span class="ic">✓</span>Обновление каталога и цен</li><li><span class="ic">✓</span>Отчёты заказов и выгрузки</li><li><span class="ic">✓</span>Пересчёт тарифов Почты/СДЭК</li></ul>
+      <a class="pbtn" data-svc="Пакет поддержки «Контур»" href="#ask" style="margin-top:18px">Выбрать</a></div>
+    <div class="plan t3"><h3>Контур</h3><div class="p">от 5 000 ₽ / мес</div>
+      <ul><li><span class="ic">✓</span>Всё из «Магазина»</li><li><span class="ic">✓</span>CRM и каналы заявок под присмотром</li><li><span class="ic">✓</span>ИИ-ассистент на входящих</li><li><span class="ic">✓</span>Приоритетная поддержка</li></ul>
+      <a class="pbtn" data-svc="Пакет поддержки «База»" href="#ask">Выбрать</a></div>
+  </div>
+</section></div>
+
+<!-- ТИПОВЫЕ РЕШЕНИЯ -->
+<div class="wrap"><section class="sec plain" id="roadmap">
+  <h2>Типовые решения, которые делаем первыми</h2>
+  <p class="lead">Шаблоны, из которых собирается внедрение за день. Каждое можно посмотреть в живом виде.</p>
+  <div class="stack">
+    <div class="row"><div class="code">TR-01</div><div class="name"><b>Универсальный Telegram-магазин</b><span>Каталог, заказы, доставка, CRM — по данным из конфига клиента</span></div><span class="st done">готово</span></div>
+    <div class="row"><div class="code">TR-02</div><div class="name"><b>Заявки → amoCRM из Telegram, Avito и форм</b><span>Контакт, сделка, примечание, напоминание</span></div><span class="st done">готово</span></div>
+    <div class="row"><div class="code">TR-03</div><div class="name"><b>Запись к мастеру</b><span>Слоты, перенос, напоминание накануне</span></div><span class="st wip">в разработке</span></div>
+    <div class="row"><div class="code">TR-04</div><div class="name"><b>Локальный поиск ПВЗ по карте</b><span>Геолокация клиента → ближайшие отделения по API Почты</span></div><span class="st wip">в разработке</span></div>
+    <div class="row"><div class="code">TR-05</div><div class="name"><b>Массовые объявления по Авито</b><span>Генерация и обновление объявлений из прайс-таблицы</span></div><span class="st plan">в плане</span></div>
+    <div class="row"><div class="code">TR-06</div><div class="name"><b>ИИ-ассистент входящих в amoCRM</b><span>Автоответ, классификация, черновик сделки с подтверждением</span></div><span class="st plan">в плане</span></div>
+  </div>
+</section></div>
+
+<!-- FAQ -->
+<div class="wrap"><section class="sec soft" id="faq">
+  <h2>Вопросы и ответы</h2>
+  <div class="qi"><button class="q" type="button">Что нужно от нас для старта?<i>+</i></button><div class="a"><p>Название и фото товаров с ценами, город и способ доставки, аккаунт Telegram-бота. Для CRM — доступ к amoCRM. Остальное делаем сами.</p></div></div>
+  <div class="qi"><button class="q" type="button">Магазин работает только пока включён наш компьютер?<i>+</i></button><div class="a"><p>Нет. Всё живёт на VPS-сервере и работает 24/7 — покупатель получит ответ и ночью, и в выходной.</p></div></div>
+  <div class="qi"><button class="q" type="button">Как оформляются платежи?<i>+</i></button><div class="a"><p>Договор оказания услуг и счёт на ООО или ИП. Поэтапно: депозит 50%, остаток — после сдачи.</p></div></div>
+  <div class="qi"><button class="q" type="button">А если бот сломается?<i>+</i></button><div class="a"><p>Мониторинг сообщает сразу, поддержка отвечает максимум за 4 рабочих часа, восстановление обычно за час.</p></div></div>
+  <div class="qi"><button class="q" type="button">У вас есть нейросети?<i>+</i></button><div class="a"><p>Есть, но по-честному: сначала базовая автоматизация — заявки, CRM, магазин. ИИ-ассистент подключаем там, где есть поток входящих, в пилотном формате без оплаты.</p></div></div>
+</section></div>
+
+<!-- ЗАЯВКА -->
+<div class="wrap"><section class="sec plain ask" id="ask">
+  <h2>Обсудить проект</h2>
+  <p class="lead" style="margin-bottom:8px">Опиши, что продаёшь и что надо автоматизировать. Ответим сегодня-завтра и пришлём демо под твой случай.</p>
+  <div class="svcchip" id="svcChip" hidden><span id="svcChipLabel"></span><button type="button" id="svcChipX" aria-label="Убрать услугу">✕</button></div>
+  <form id="leadForm">
+    <div class="askrow">
+      <input id="fName" placeholder="Имя или компания" required>
+      <input id="fContact" placeholder="Telegram или телефон" required>
+      <textarea id="fMsg" rows="2" placeholder="Что автоматизировать: магазин, CRM, бот?" required></textarea>
+      <button class="pinkbtn" type="submit">Отправить заявку</button>
+    </div>
+  </form>
+  <p class="thx" id="thx"></p>
+</section></div>
+
+<script>document.querySelectorAll(".qi").forEach(function(qi){var q=qi.querySelector(".q");q.addEventListener("click",function(){var open=qi.classList.contains("open");document.querySelectorAll(".qi.open").forEach(function(x){x.classList.remove("open");x.querySelector(".a").style.maxHeight=0});if(!open){qi.classList.add("open");var a=qi.querySelector(".a");a.style.maxHeight=a.scrollHeight+"px"}})});</script>
+
+<script>
+// Колесо преимуществ: автокрутка, стрелки, точки, пауза под курсором.
+(function(){
+  var track=document.getElementById("wTrack"), wheel=document.getElementById("advWheel"), dotsBox=document.getElementById("wDots");
+  if(!track) return;
+  var cards=Array.prototype.slice.call(track.children), n=cards.length, active=0, timer=null;
+  var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  for(var d=0;d<n;d++){var b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Преимущество "+(d+1));(function(idx){b.addEventListener("click",function(){go(idx,true)})})(d);dotsBox.appendChild(b)}
+  function go(i){active=(i+n)%n;layout();drawDots()}
+  function layout(){
+    var cardW=cards[0].offsetWidth, wheelW=wheel.offsetWidth;
+    var dx=Math.max(cardW*0.62, wheelW*0.34); // шаг позиций: центр / краешки
+    cards.forEach(function(c,idx){
+      var rel=((idx-active)%n+n)%n; if(rel>n/2)rel-=n; // круговая дистанция: -2..2
+      var a=Math.abs(rel);
+      if(rel===0){
+        c.style.transform="translate(-50%,-50%) translateX(0) scale(1)";
+        c.style.opacity="1";c.style.zIndex=5;c.style.pointerEvents="auto";
+      } else if(a===1){
+        c.style.transform="translate(-50%,-50%) translateX("+(rel*dx)+"px) scale(.8)";
+        c.style.opacity=".4";c.style.zIndex=4;c.style.pointerEvents="none";
+      } else {
+        c.style.transform="translate(-50%,-50%) translateX("+(rel*dx)+"px) scale(.62)";
+        c.style.opacity="0";c.style.zIndex=3;c.style.pointerEvents="none";
+      }
+    });
+  }
+  function drawDots(){Array.prototype.forEach.call(dotsBox.children,function(b,idx){b.classList.toggle("on",idx===active)})}
+  function next(){go(active+1)}
+  wheel.querySelector(".w-arrow.l").addEventListener("click",function(){clearInterval(timer);go(active-1);if(!reduce)timer=setInterval(next,4200)});
+  wheel.querySelector(".w-arrow.r").addEventListener("click",function(){clearInterval(timer);go(active+1);if(!reduce)timer=setInterval(next,4200)});
+  if(!reduce){
+    timer=setInterval(next,4200);
+    wheel.addEventListener("mouseenter",function(){clearInterval(timer)});
+    wheel.addEventListener("mouseleave",function(){clearInterval(timer);timer=setInterval(next,4200)});
+  } else { layout(); drawDots(); }
+  window.addEventListener("resize",layout);
+  layout();drawDots();
+})();
+</script>
+
+<script>
+// мелкая крошка: заполняем после отрисовки героя (герой выше по коду, это важно)
+(function(){var items=["Telegram-магазины","CRM-конвейеры","Запись к мастерам","Скрипты рутины","ИИ-ассистенты","Боты 24/7","Интеграции с amoCRM","Демо до договора","Отчёты без рук","VPS 24/7","Поддержка за 4 часа","Заявки 15 000 ₽"];
+var half=items.join("  ·  ")+"  ·  ";
+var t=document.getElementById("tickerText");
+if(t)t.innerHTML=half+half})();
+
+// мягкое появление секций при прокрутке
+(function(){
+  var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var secs=Array.prototype.slice.call(document.querySelectorAll(".sec"));
+  if(reduce||!("IntersectionObserver" in window)) return;
+  secs.forEach(function(s){s.classList.add("rv")});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.08});
+  secs.forEach(function(s){io.observe(s)});
+})();
+</script>
+
+<script>
+// Выбор услуги: метка кнопки → чип у формы и предзаполнение текста задачи.
+(function(){
+  var chip=document.getElementById("svcChip"), label=document.getElementById("svcChipLabel"), msg=document.getElementById("fMsg");
+  var chosen="";
+  function apply(name){
+    chosen=name;
+    label.textContent=name;
+    chip.hidden=!name;
+    if(name && msg && msg.value.trim()===""){msg.value="Интересует: "+name}
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".pbtn[data-svc]"),function(b){
+    b.addEventListener("click",function(){apply(b.getAttribute("data-svc"))});
+  });
+  document.getElementById("svcChipX").addEventListener("click",function(){
+    if(msg && msg.value.indexOf("Интересует: ")===0){msg.value=""}
+    apply("");
+  });
+  window.__selectedSvc=function(){return chosen};
+})();
+</script>
+
+<!-- ПОДВАЛ -->
+<div class="wrap"><footer class="foot">
+  <div class="fbrand">
+    <div class="logo" style="color:#fff">автопилот<span style="color:rgba(255,255,255,.7)">.</span></div>
+    <p>Ставим системам малого и среднего бизнеса работать на нас: заявки, магазины, рутина — без тебя в каждом сообщении.</p>
+    <div class="soc"><a href="https://t.me/ChupRecordsBot" target="_blank" rel="noopener">Telegram</a></div>
+  </div>
+  <div class="fcol"><h4>Услуги</h4><a href="#services">Telegram-магазин</a><a href="#services">CRM-конвейер</a><a href="#services">Боты-автоматы</a><a href="#services">ИИ-ассистент</a></div>
+  <div class="fcol"><h4>Компания</h4><a href="#adv">Преимущества</a><a href="#roadmap">Наши решения</a><a href="#support">Поддержка</a><a href="#faq">Вопросы</a></div>
+  <div class="fbot"><span>© 2026 Автопилот — автоматизация бизнеса</span><span>Работаем по договору · счёт на ООО/ИП</span></div>
+</footer></div>
+
+<script>
+// Заявка: пока нет токена — текст копируется и открывается чат; впиши TG_CONFIG — полетит в личку.
+const TG_CONFIG = { botToken: "9245189593:AAEE5u027j9sc5FJt-F_Vgwyex-4_mGWUzM", adminChat: "1362985694" };
+document.getElementById("leadForm").addEventListener("submit", async function(e){
+  e.preventDefault();
+  var name=document.getElementById("fName").value.trim(), c=document.getElementById("fContact").value.trim(), m=document.getElementById("fMsg").value.trim();
+  var text="Заявка с сайта\nИмя: "+name+"\nКонтакт: "+c+"\nЗадача: "+m;
+  if (window.__selectedSvc) {
+    var s = window.__selectedSvc();
+    if (s) text += "\nВыбрано на сайте: " + s;
+  }
+  var thx=document.getElementById("thx");
+  if (TG_CONFIG.botToken && TG_CONFIG.adminChat) {
+    thx.textContent="Отправляем...";
+    try{
+      var r=await fetch("https://api.telegram.org/bot"+TG_CONFIG.botToken+"/sendMessage",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({chat_id:TG_CONFIG.adminChat,text})});
+      thx.textContent=r.ok?"Заявка отправлена. Ответим в ближайшее время.":"Не вышло. Напиши напрямую в Telegram.";
+    }catch(err){thx.textContent="Сеть подвела. Напиши напрямую в Telegram."}
+    } else {
+    var copied=false;
+    try{await navigator.clipboard.writeText(text);copied=true}catch(e){}
+    thx.textContent=copied
+      ?"Текст заявки скопирован — сейчас откроем чат в Telegram, просто вставь и отправь."
+      :"Сейчас откроем чат в Telegram — напиши нам заявку: " + name + ", " + c;
+    setTimeout(function(){window.location.href="https://t.me/ChupRecordsBot"},700);
+  }
+});
+</script>
+</body>
+</html>
